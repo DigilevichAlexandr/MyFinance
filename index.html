@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyFinance Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Персональный трекер финансов</h1>
+        <p>Учет доходов и расходов с иерархическими категориями и прогнозом.</p>
+      </header>
+
+      <section class="card">
+        <h2>Добавить операцию</h2>
+        <form id="transaction-form" class="grid-form">
+          <label>
+            Дата
+            <input type="date" id="date" required />
+          </label>
+          <label>
+            Тип
+            <select id="type" required>
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          <label>
+            Сумма
+            <input type="number" id="amount" step="0.01" min="0" required />
+          </label>
+          <label>
+            Категория (через /)
+            <input type="text" id="category" list="categories-list" placeholder="Еда/Кафе" required />
+            <datalist id="categories-list"></datalist>
+          </label>
+          <label class="wide">
+            Комментарий
+            <input type="text" id="note" maxlength="120" placeholder="Необязательно" />
+          </label>
+          <button type="submit">Сохранить</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Импорт CSV</h2>
+        <div class="import-row">
+          <input type="file" id="csv-file" accept=".csv,text/csv" />
+          <button id="import-btn" type="button">Импортировать</button>
+        </div>
+        <small>
+          Поддерживаемые колонки: <code>date</code>, <code>amount</code>, <code>type</code>, <code>category</code>, <code>note</code>
+          (также распознаются <code>income</code>/<code>expense</code>).
+        </small>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card">
+          <h3>Доходы</h3>
+          <strong id="income-total">0 ₽</strong>
+        </article>
+        <article class="stat-card">
+          <h3>Расходы</h3>
+          <strong id="expense-total">0 ₽</strong>
+        </article>
+        <article class="stat-card">
+          <h3>Баланс</h3>
+          <strong id="balance-total">0 ₽</strong>
+        </article>
+        <article class="stat-card">
+          <h3>Прогноз расходов (след. месяц)</h3>
+          <strong id="forecast-expense">0 ₽</strong>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Операции</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Тип</th>
+                <th>Сумма</th>
+                <th>Категория</th>
+                <th>Комментарий</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>График баланса</h2>
+        <canvas id="balance-chart" height="100"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Топ категорий расходов</h2>
+        <canvas id="categories-chart" height="100"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Sankey: потоки денег</h2>
+        <svg id="sankey-chart" viewBox="0 0 980 420" preserveAspectRatio="xMidYMid meet"></svg>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
